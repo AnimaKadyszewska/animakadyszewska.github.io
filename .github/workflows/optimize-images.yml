@@ -1,0 +1,113 @@
+name: Optimize Website Images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install Pillow
+
+      - name: Convert images to WebP
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+
+          for path in Path(".").rglob("*"):
+              if ".git" in path.parts:
+                  continue
+
+              if path.suffix.lower() not in [".jpg", ".jpeg", ".png", ".PNG", ".JPG"]:
+                  continue
+
+              output = path.with_suffix(".webp")
+
+              if output.exists():
+                  continue
+
+              try:
+                  with Image.open(path) as img:
+                      img = ImageOps.exif_transpose(img)
+
+                      if img.mode not in ("RGB", "RGBA"):
+                          img = img.convert("RGBA" if "transparency" in img.info else "RGB")
+
+                      if img.width > 2000:
+                          height = round(img.height * 2000 / img.width)
+                          img = img.resize(
+                              (2000, height),
+                              Image.Resampling.LANCZOS
+                          )
+
+                      img.save(output, "WEBP", quality=85, method=6)
+                      print(f"Converted: {path}")
+
+              except Exception as e:
+                  print(f"Error: {path}: {e}")
+          PY
+
+      - name: Update HTML and CSS references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          pattern = re.compile(
+              r'([\w./%+-]+)\.(jpg|jpeg|png)',
+              re.IGNORECASE
+          )
+
+          for path in Path(".").rglob("*"):
+              if ".git" in path.parts:
+                  continue
+
+              if path.suffix.lower() not in [".html", ".css"]:
+                  continue
+
+              content = path.read_text(encoding="utf-8")
+
+              def replace(match):
+                  original = match.group(0)
+                  webp = match.group(1) + ".webp"
+
+                  # Check that the converted file exists
+                  candidate = path.parent / webp
+
+                  if candidate.exists():
+                      return webp
+
+                  return original
+
+              updated = pattern.sub(replace, content)
+
+              if updated != content:
+                  path.write_text(updated, encoding="utf-8")
+                  print(f"Updated: {path}")
+          PY
+
+      - name: Commit optimized images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Optimize website images to WebP"
+            git push
+          fi
