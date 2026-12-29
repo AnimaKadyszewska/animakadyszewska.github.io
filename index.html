@@ -8,7 +8,6 @@
 <title>Anima Kadyszewska</title>
 
 <meta name="google-site-verification" content="FYYK_t66ZA8I5lLMchWn5nH6LvpGQ6cJVH0oLAu7WoI" />
-<!-- CUSTOM GOOGLE FONT -->
 
 <style>
 
@@ -941,10 +940,6 @@ align-items: center;
     }
 }
 
-/*   ABOUT CANDLELIGHT ANIMATION*/
-
-/* Container for both lights */
-
 #about .background-candlelight {
     position: absolute;
     inset: 0;
@@ -970,9 +965,6 @@ align-items: center;
     mix-blend-mode: screen;
 }
 
-
-/* LEFT CANDLELIGHT */
-
 #about .background-candlelight .light-left {
     left: 24%;
     top: 76%;
@@ -981,9 +973,6 @@ align-items: center;
     animation: bgCandleLeft
         3.3s ease-in-out infinite alternate;
 }
-
-
-/* RIGHT CANDLELIGHT */
 
 #about .background-candlelight .light-right {
     left: 7%;
@@ -1344,7 +1333,7 @@ top:22rem;
     border:1px solid rgba(255,255,255,.6);
 }
 
-/* Archive slideshow cards: same editorial rhythm as Selected Works */
+
 #viewall .archive-slideshows { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 30px; margin-top:48px; }
 #viewall .archive-card { min-width:0; }
 #viewall .archive-card__frame { position:relative; aspect-ratio:4 / 3; overflow:hidden; background:#f8f8f6; }
@@ -1363,7 +1352,7 @@ top:22rem;
 #viewall .archive-card__control { background:rgba(255,255,255,.82); }
 @media(max-width:750px) { #viewall .archive-slideshows { grid-template-columns:1fr; gap:30px; margin-top:30px; } }
 @media(max-width:420px) { #viewall .archive-card__control { width:27px; height:38px; } }
-/* altar */
+
 #exhibition-overlay .exhibition-popup.altar-popup {
     width: min(1200px, 96vw);
     padding: clamp(20px, 3vw, 44px);
@@ -1404,16 +1393,16 @@ top:22rem;
     left: 50%; top: 2%; width: 47%; z-index: 1;
 }
 #exhibition-gallery.altar-grid .work4 img:nth-child(2) { width: 27%; }
-/* Flanking upper paintings */
+
 #exhibition-gallery.altar-grid .work1 { left: 15%; top: 21%; width: 13%; }
 #exhibition-gallery.altar-grid .work2 { left: 85%; top: 21%; width: 13%; }
-/* Outer lower wings */
+
 #exhibition-gallery.altar-grid .work3 { left: 5%; top: 49%; width: 12%; }
 #exhibition-gallery.altar-grid .work5 { left: 95%; top: 49%; width: 12%; }
-/* Inner lower wings */
+
 #exhibition-gallery.altar-grid .work6 { left: 29%; top: 66%; width: 12%; }
 #exhibition-gallery.altar-grid .work7 { left: 71%; top: 66%; width: 12%; }
-/* Final central offering */
+
 #exhibition-gallery.altar-grid .work8 { left: 50%; top: 78%; width: 11%; }
 @media (max-width: 700px) {
     #exhibition-overlay .exhibition-popup.altar-popup { width: 97vw; padding: 25px 12px; }
@@ -1431,7 +1420,6 @@ top:22rem;
     #exhibition-gallery.altar-grid .work8 { left: 50%; top: 83%; width: 14%; }
 }
 
-/* Responsive refinements: phones, small tablets and touch devices */
 html { scroll-padding-top: 90px; }
 body { min-width: 0; overflow-x: clip; }
 img, video, svg { max-width: 100%; }
@@ -1509,7 +1497,126 @@ button { font: inherit; }
   .exhibition-gallery { grid-template-columns: 1fr; }
 }
 @media (hover: none) { .artist-description:hover .artist-description-content { display: none; } .artist-description.open:hover .artist-description-content { display: block; } }
-/* Original candlelight animation timing is preserved. */
+
+.gallery-item img { aspect-ratio: 3 / 4.5; }
+.about-content-gallery img { height: auto; }
+
+@media (max-width: 750px) {
+  html { scroll-padding-top: 24px; }
+  body { overflow-x: clip; }
+  header {
+    position: fixed; top: 12px; right: 10px; left: auto;
+    transform: none; width: auto; padding: 10px 9px;
+    border: 1px solid rgba(255,255,255,.5);
+    background: rgba(250,249,245,.78);
+    box-shadow: 0 4px 22px rgba(0,0,0,.06);
+    border-radius: 2px;
+  }
+  header .logo { display: none; }
+  header nav {
+    display: flex; flex-direction: column; flex-wrap: nowrap;
+    align-items: flex-end; justify-content: flex-start;
+    gap: 1px;
+  }
+  header nav a {
+    display: flex; align-items: center; justify-content: flex-end;
+    min-height: 36px; padding: 4px 3px;
+    font-size: 10px; line-height: 1.2; letter-spacing: .09em;
+    text-decoration: none; white-space: nowrap;
+  }
+
+  #about {
+    background-image: url('https://animakadyszewska.github.io/bg8.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-color: #f8f7f2;
+    min-height: 100svh;
+    padding: 190px 104px 45px 5%;
+    gap: 24px;
+  }
+  #about::before { opacity: .35; }
+  #about .artist-name {
+    font-size: clamp(30px, 8vw, 56px);
+    letter-spacing: -.045em;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  #about .artist-description { z-index: 3; }
+  #about .about-menu { grid-template-columns: 1fr; gap: 9px; }
+  #about .about-menu-item,
+  #about .about-menu-item:last-child {
+    grid-column: auto; min-height: 76px; height: 76px; aspect-ratio: auto;
+  }
+  #about .about-menu-item span { font-size: 10px; }
+
+  #exhibitions-news { padding: 32px 100px 32px 5%; }
+  #works, #contact { padding: 70px 100px 55px 5%; }
+  #viewall, #viewall.open { padding-left: 5%; padding-right: 100px; }
+  .two-columns { padding: 14px; gap: 28px; }
+  .column-title { font-size: 29px; }
+  .gallery { grid-template-columns: 1fr; gap: 22px; }
+  .gallery-item img { aspect-ratio: 3 / 4; }
+  .gallerysk { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .blog-popup { overscroll-behavior: contain; }
+  .overlay { z-index: 2000; }
+  .image-overlay { z-index: 3000; }
+  footer { padding-right: 100px; }
+}
+@media (min-width: 520px) and (max-width: 750px) {
+  #about { padding-top: 160px; }
+  #about .about-menu { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #works .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 360px) {
+  header { right: 5px; padding: 8px 6px; }
+  header nav a { font-size: 9px; min-height: 34px; }
+  #about { padding-right: 88px; }
+  #exhibitions-news { padding-right: 86px; }
+  #works, #contact { padding-right: 86px; }
+  #viewall, #viewall.open { padding-right: 86px; }
+  footer { padding-right: 86px; }
+}
+
+
+@media (max-width: 750px) {
+  html { scroll-padding-top: 85px; }
+  header {
+    top: 8px; left: 50%; right: auto;
+    transform: translateX(-50%);
+    width: calc(100% - 16px);
+    padding: 8px 10px;
+  }
+  header nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 12px;
+  }
+  header nav a {
+    min-height: 40px;
+    justify-content: center;
+    font-size: 10px;
+    padding: 5px 1px;
+  }
+  #about {
+    padding: 120px 5% 45px;
+  }
+  #exhibitions-news { padding: 32px 5%; }
+  #works, #contact { padding: 85px 5% 55px; }
+  #viewall, #viewall.open { padding-left: 5%; padding-right: 5%; }
+  footer { padding-right: 5%; }
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #about .about-menu { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 390px) {
+  header nav { gap: 0 9px; }
+  header nav a { font-size: 9px; min-height: 36px; }
+  #about { padding-top: 125px; }
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
 </style>
 
 </head>
@@ -1552,8 +1659,6 @@ button { font: inherit; }
     
 </div>
 
-<!-- Original decorative bg5 element left disabled to preserve the original background appearance -->
-
 <div class="artist-description" id="artistDescription">
 
     <div class="artist-description-label">
@@ -1592,17 +1697,17 @@ in our own bodies and identities.
     <div class="about-menu">
 
         <button class="about-menu-item candle-tile" onclick="openAboutInfo(0)">
-            <img src="https://animakadyszewska.github.io/about1.gif" alt="ICODYOSIS 64:0">
+            <img loading="eager" fetchpriority="high" decoding="async" src="https://animakadyszewska.github.io/about1.gif" alt="ICODYOSIS 64:0">
             <span>ICODYOSIS 64:0</span>
         </button>
 
         <button class="about-menu-item" onclick="openAboutInfo(1)">
-            <img src="https://animakadyszewska.github.io/about2.webp" alt="CV">
+            <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/about2.webp" alt="CV">
             <span>CV</span>
         </button>
 
         <button class="about-menu-item" onclick="openAboutInfo(2)">
-            <img src="https://animakadyszewska.github.io/about3.webp" alt="SKETCHBOOKS">
+            <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/about3.webp" alt="SKETCHBOOKS">
             <span>SKETCHBOOKS</span>
         </button>
 
@@ -1610,7 +1715,7 @@ in our own bodies and identities.
         </button>
 
         <button class="about-menu-item" onclick="openAboutInfo(4)">
-            <img src="https://animakadyszewska.github.io/about5.webp" alt="COLLABORATIONS">
+            <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/about5.webp" alt="COLLABORATIONS">
             <span>COLLABORATIONS</span>
         </button>
 
@@ -1835,48 +1940,48 @@ in our own bodies and identities.
     <div class="gallery">
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/1.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/1.webp"
        alt="Ailseling"
        onclick="openWork('work1')">
   <p>Ailseling, 2025, oil on hardboard, 60*40cm</p>
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/2.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/2.webp"
        alt="Cubach"
        onclick="openImage(this.src)">
   <p>Cubach, 2025, oil on hardboard, 60*40cm</p>
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/3.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/3.webp"
        alt="Caonnógamé"
        onclick="openImage(this.src)">
   <p>Caonnógamé, 2025, oil on hardboard, 60*40cm</p>
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/7a.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/7a.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/5.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/5.webp"
        alt="Storccneas - Capitulation"
        onclick="openImage(this.src)">
   <p>Capitulation, 2025</p>
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/6.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/6.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
 </div>
 
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/7.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/7.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
   <p>ICODYOSIS, 2026, film, oil paintings, candles</p>
@@ -1884,32 +1989,32 @@ in our own bodies and identities.
 
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/4a.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/4a.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/9.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/9.webp"
        alt="Storccneas - Recapitulation"
        onclick="openImage(this.src)">
   <p>Recapitulation, 2025</p>
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/10.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/10.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/11.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/11.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
 </div>
 
 <div class="gallery-item">
-  <img src="https://animakadyszewska.github.io/selected/12.webp"
+  <img loading="lazy" fetchpriority="low" decoding="async" src="https://animakadyszewska.github.io/selected/12.webp"
        alt="Artwork 1"
        onclick="openImage(this.src)">
 </div>
@@ -2013,7 +2118,7 @@ in our own bodies and identities.
         <div id="thumbnail-strip"></div>
 
     <div class="large-image-container">
-        <img id="large-image" src="" alt="Artwork">
+        <img loading="lazy" fetchpriority="low" decoding="async" id="large-image" src="" alt="Artwork">
     </div>
 
 
@@ -2264,6 +2369,7 @@ function openExhibition(index) {
                 img.src = src;
                 img.alt = `2.8 ACRES, work ${i / 2 + 1}${j ? ", painting" : ", installation"}`;
                 img.loading = "lazy";
+                img.decoding = "async";
                 img.onclick = () => openImage(src);
                 pair.appendChild(img);
             });
@@ -2709,7 +2815,7 @@ archiveSlideshows.forEach((series) => {
   let index = 0;
   const card = document.createElement('article');
   card.className = 'archive-card';
-  card.innerHTML = `<div class="archive-card__frame"><img class="archive-card__image" alt=""><button type="button" class="archive-card__control archive-card__prev" aria-label="Previous image">‹</button><button type="button" class="archive-card__control archive-card__next" aria-label="Next image">›</button></div><div class="archive-card__meta"><span class="archive-card__title"></span><span class="archive-card__count" aria-live="polite"></span></div>`;
+  card.innerHTML = `<div class="archive-card__frame"><img class="archive-card__image" alt="" loading="lazy" decoding="async"><button type="button" class="archive-card__control archive-card__prev" aria-label="Previous image">‹</button><button type="button" class="archive-card__control archive-card__next" aria-label="Next image">›</button></div><div class="archive-card__meta"><span class="archive-card__title"></span><span class="archive-card__count" aria-live="polite"></span></div>`;
   const image = card.querySelector('.archive-card__image');
   const count = card.querySelector('.archive-card__count');
   card.querySelector('.archive-card__title').textContent = series.title;
@@ -2808,6 +2914,8 @@ function openWork(workId) {
             document.createElement("img");
 
         thumb.src = src;
+          thumb.loading = "lazy";
+          thumb.decoding = "async";
 
         if(index === 0){
             thumb.classList.add("active-thumb");
