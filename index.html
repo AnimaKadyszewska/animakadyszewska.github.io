@@ -1617,6 +1617,62 @@ button { font: inherit; }
   .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+/* Mobile homepage correction: image first, content second, no blank hero space. */
+@media (max-width: 750px) {
+  header {
+    top: 0; left: 0; right: 0; transform: none;
+    width: 100%; padding: 4px 12px;
+    border: 0; border-bottom: 1px solid rgba(70,65,60,.12);
+    border-radius: 0; box-shadow: none;
+    background: rgba(250,249,246,.92);
+    backdrop-filter: blur(14px);
+  }
+  header nav { flex-wrap: nowrap; gap: clamp(5px,2vw,15px); justify-content: space-between; }
+  header nav a { font-size: clamp(8px,2.15vw,11px); letter-spacing: .06em; min-height: 45px; white-space: nowrap; }
+  #about {
+    display: flex; flex-direction: column;
+    min-height: 0; height: auto;
+    padding: calc(62vw + 18px) 5% 44px;
+    gap: 22px;
+    background-size: 100% auto;
+    background-position: center 45px;
+    background-repeat: no-repeat;
+    background-color: #faf9f6;
+  }
+  #about::before { display: none; }
+  #about .background-candlelight { display: none; }
+  #about .about-copy { order: 0; }
+  #about .artist-name {
+    margin: 0; font-size: clamp(38px,10.2vw,74px);
+    line-height: .87; letter-spacing: -.06em;
+    text-align: left; overflow-wrap: normal;
+  }
+  #about .artist-description { order: 1; margin: 0; }
+  #about .artist-description-label {
+    background: transparent; border: 0;
+    border-top: 1px solid rgba(0,0,0,.35);
+    border-bottom: 1px solid rgba(0,0,0,.18);
+    backdrop-filter: none; padding: 13px 2px;
+    font-size: 10px; min-height: 44px;
+  }
+  #about .about-menu {
+    order: 2; grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px; margin-top: 4px;
+  }
+  #about .about-menu-item { min-height: 0; height: auto; aspect-ratio: 1.42; }
+  #about .about-menu-item:last-child {
+    grid-column: 1 / -1; height: auto; aspect-ratio: 3.2;
+  }
+  #about .about-menu-item span { font-size: 9px; letter-spacing: .11em; }
+  #exhibitions-news { padding-top: 48px; }
+  .two-columns { padding: 18px; }
+}
+@media (max-width: 390px) {
+  #about { padding-top: calc(62vw + 18px); }
+  header nav { gap: 4px; }
+  header nav a { font-size: 8px; }
+}
+
 </style>
 
 </head>
