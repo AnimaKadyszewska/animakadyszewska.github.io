@@ -676,18 +676,25 @@ footer {
         display:none;
     }
 
-    .artist-description{
-        position:relative;
-        top:auto;
-        left:auto;
-        width:100%;
-        max-width:none;
-        order:-1;
-    }
+.artist-description {
+    position: absolute;
+    top: 7rem;
+    left: 4%;
+    z-index: 100;
+    width: 70px;
+    height: 220px;
+    display: flex;
+    overflow: hidden;
+    transition:
+        width .8s cubic-bezier(.22,1,.36,1);
+}
 
-    .artist-description:hover{
-        width:100%;
-    }
+.artist-description:hover {
+    width: 600px;
+    height: auto;
+    max-height: 80vh;
+    overflow-y: auto;
+}
 
     .artist-description-content{
         width:100%;
